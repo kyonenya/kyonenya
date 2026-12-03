@@ -5,6 +5,7 @@
 - Next.js, React（フロントエンド）
 - Node.js（バックエンド）
 - TypeScript
+- Python
 
 ## 作ったもの
 
@@ -18,18 +19,25 @@
 
 - 自分が書き溜めている研究草稿を管理するためのWebアプリ。日記アプリ [Day One](https://dayoneapp.com) からのJSONインポートや記事の一括印刷に対応
 - Next.js でフロントエンドとバックエンドをまとめて一つのアプリとして開発中
-  - next@13.4 の React Server Components と Server Actions に対応済
-  - [refactor: Next.js 13.4 App Routerへの移行 #21](https://github.com/kyonenya/manuscript/pull/21)
-- 使用技術：Next.js, ~~tRPC, Tanstack Query~~→Server Components & Server Actions, Prisma, PostgreSQL, ~~Chakra UI~~→Tailwind CSS, Vercel, Supabase Auth, Isomorphic JavaScript (Universal JavaScript)
+- 使用技術：Next.js (App Router), Prisma, Turso, Tailwind CSS, Vercel, (Isomorphic JavaScript)
 
-### 3. [next-langchain-pdf](https://github.com/kyonenya/next-langchain-pdf/)
+### 3. [pandoc-jp-docx](https://github.com/kyonenya/pandoc-jp-docx)
 
-PDFを読み込んだ ChatGPT が質問に答えてくれるアプリ
+Markdown から日本語組版向けの Word 文書を [Pandoc](https://github.com/jgm/pandoc) で生成する GitHub Actions ワークフロー
 
-- PDF文書の中から質問に関連しそうな箇所を類似度検索をかけて抽出。質問文と合わせてプロンプトとして送信し、応答をリアルタイムで表示する
-- 使用技術：Langchain.js, OpenAI API (chatgpt-3.5-turbo-16k), Vercel AI SDK, Next.js
+- 青空文庫記法のルビ、強調の傍点への変換、改ページ・セクション区切りに対応
+- 記号の半角幅・全角幅の固定や和欧間アキの補完などWord の日本語組版の癖も後処理で補正
+- DOCX から PDF への変換にも対応
+- 使用技術：Pandoc, Lua filter, TypeScript, GitHub Actions, Microsoft Graph API
 
-### 4. [npm - search summary](https://www.npmjs.com/package/search-summary)
+### 4. [yomitoku-slimpdf](https://github.com/kyonenya/yomitoku-slimpdf)
+
+[YomiToku](https://github.com/kotaro-kinoshita/yomitoku) で OCR した検索可能 PDF のファイルサイズを大幅に削減するワークフロー
+
+- 背景のページ画像を白黒の JBIG2 画像に差し替え、OCR のテキスト層を残したままサイズを20分の1以下にする
+- 使用技術：Python, uv
+
+### 5. [npm - search summary](https://www.npmjs.com/package/search-summary)
 
 - テキスト検索の結果文字列を生成する util 関数を npm パッケージとして切り出して公開しておいた
   - 1と2のアプリで使用中
